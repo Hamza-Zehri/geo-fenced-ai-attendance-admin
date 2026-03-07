@@ -1,6 +1,6 @@
 # 🏢 Geo-Fenced AI Attendance System - Admin Dashboard
 
-![Project Logo](public/favicon.PNG)
+![Project Logo](https://github.com/Hamza-Zehri/geo-fenced-ai-attendance-admin/raw/main/src/assets/bannerlogo.PNG)
 
 A premium, real-time administrative portal for managing employees, monitoring attendance, and configuring geo-fence parameters with a modern AI-driven approach.
 
@@ -61,7 +61,7 @@ A premium, real-time administrative portal for managing employees, monitoring at
 ---
 
 ## 📱 Related Projects
-- **[Mobile Attendance App](../attendance_app/README.md)**: The AI-powered mobile client for employees.
+- **[Mobile Attendance App](https://github.com/Hamza-Zehri/geo-fenced-ai-attendance-mobile)**: The AI-powered mobile client for employees.
 
 ---
 
