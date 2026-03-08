@@ -4,13 +4,12 @@ import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
 const firebaseConfig = {
-    // TODO: Replace with actual Firebase project configuration once provided
-    apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "dummy-api-key",
-    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "dummy-auth-domain",
-    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "dummy-project-id",
-    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "dummy-bucket",
-    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "dummy-id",
-    appId: import.meta.env.VITE_FIREBASE_APP_ID || "dummy-app-id"
+    apiKey: "AIzaSyB9LI5sMWx2AyJM6TnWLj8EXRBvLRGG0jY",
+    authDomain: "geo-fenced-attendance-system.firebaseapp.com",
+    projectId: "geo-fenced-attendance-system",
+    storageBucket: "geo-fenced-attendance-system.firebasestorage.app",
+    messagingSenderId: "845153743776",
+    appId: "1:845153743776:web:a3167c052a443ab2b5aac5"
 };
 
 const app = initializeApp(firebaseConfig);
