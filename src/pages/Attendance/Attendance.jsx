@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Search, Calendar, MapPin, Clock, CheckCircle, Edit2, Save, X } from 'lucide-react';
-import { collection, getDocs, query, orderBy, doc, updateDoc, getDoc } from 'firebase/firestore';
-import { db } from '../../config/firebase';
+import { Search, Calendar, MapPin, Clock, CheckCircle, Edit2, Save, X, Trash2 } from 'lucide-react';
+import { collection, getDocs, query, orderBy, doc, updateDoc, getDoc, deleteDoc } from 'firebase/firestore';
+import { ref, deleteObject } from 'firebase/storage';
+import { db, storage } from '../../config/firebase';
 
 const Attendance = () => {
     const [records, setRecords] = useState([]);
@@ -84,6 +85,32 @@ const Attendance = () => {
             setEditingId(null);
         } catch (e) {
             console.error(e);
+        }
+    };
+
+    const handleDelete = async (record) => {
+        if (!window.confirm('Are you sure you want to delete this attendance record and its associated selfie? This action cannot be undone.')) return;
+        
+        try {
+            // 1. Delete associated selfies from Storage
+            const selfies = [record.checkInSelfie, record.checkOutSelfie, record.selfieUrl];
+            for (const url of selfies) {
+                if (url && typeof url === 'string' && url.includes('firebasestorage.googleapis.com')) {
+                    try {
+                        const fileRef = ref(storage, url);
+                        await deleteObject(fileRef);
+                    } catch (e) {
+                        console.warn('Storage deletion failed or file not found:', e);
+                    }
+                }
+            }
+
+            // 2. Delete Firestore document
+            await deleteDoc(doc(db, 'attendance_logs', record.id));
+            setRecords(prev => prev.filter(r => r.id !== record.id));
+        } catch (e) {
+            console.error('Error deleting record:', e);
+            alert('Failed to delete the record. Please try again.');
         }
     };
 
@@ -240,13 +267,22 @@ const Attendance = () => {
                                                 </button>
                                             </div>
                                         ) : (
-                                            <button
-                                                onClick={() => { setEditingId(record.id); setEditData({}); }}
-                                                className="p-1.5 text-slate-400 hover:text-indigo-500 hover:bg-indigo-50 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
-                                                title="Adjust times"
-                                            >
-                                                <Edit2 size={16} />
-                                            </button>
+                                            <div className="flex gap-1">
+                                                <button
+                                                    onClick={() => { setEditingId(record.id); setEditData({}); }}
+                                                    className="p-1.5 text-slate-400 hover:text-indigo-500 hover:bg-indigo-50 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
+                                                    title="Adjust times"
+                                                >
+                                                    <Edit2 size={16} />
+                                                </button>
+                                                <button
+                                                    onClick={() => handleDelete(record)}
+                                                    className="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
+                                                    title="Delete record"
+                                                >
+                                                    <Trash2 size={16} />
+                                                </button>
+                                            </div>
                                         )}
                                     </td>
                                 </tr>
