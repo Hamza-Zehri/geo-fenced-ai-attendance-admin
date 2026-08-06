@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, Search, Edit2, Trash2, UserX, UserCheck } from 'lucide-react';
+import { Plus, Search, Edit2, Trash2, UserX, UserCheck, Smartphone } from 'lucide-react';
 import { EmployeeService } from '../../services/employee.service';
 
 const Employees = () => {
@@ -164,6 +164,7 @@ const Employees = () => {
                                 <th className="px-6 py-4">ID</th>
                                 <th className="px-6 py-4">Department</th>
                                 <th className="px-6 py-4">Contact</th>
+                                <th className="px-6 py-4">Device</th>
                                 <th className="px-6 py-4">Status</th>
                                 <th className="px-6 py-4 text-right">Actions</th>
                             </tr>
@@ -171,11 +172,11 @@ const Employees = () => {
                         <tbody className="divide-y divide-slate-100">
                             {loading ? (
                                 <tr>
-                                    <td colSpan="6" className="text-center py-10 text-slate-400">Loading employees...</td>
+                                    <td colSpan="7" className="text-center py-10 text-slate-400">Loading employees...</td>
                                 </tr>
                             ) : filteredEmployees.length === 0 ? (
                                 <tr>
-                                    <td colSpan="6" className="text-center py-10 text-slate-400">No employees found.</td>
+                                    <td colSpan="7" className="text-center py-10 text-slate-400">No employees found.</td>
                                 </tr>
                             ) : (
                                 filteredEmployees.map((emp) => (
@@ -203,6 +204,12 @@ const Employees = () => {
                                                 <span>{emp.phone || 'No phone'}</span>
                                                 <span className="text-xs text-slate-400">{emp.email || 'No email'}</span>
                                             </div>
+                                        </td>
+                                        <td className="px-6 py-4">
+                                            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${emp.deviceId ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-400'}`}>
+                                                <Smartphone size={12} />
+                                                {emp.deviceId ? 'Bound' : 'Not bound'}
+                                            </span>
                                         </td>
                                         <td className="px-6 py-4">
                                             <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${(emp.status || 'Active') === 'Active' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Settings as SettingsIcon, ShieldCheck, Palette, Bell, Megaphone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Settings as SettingsIcon, ShieldCheck, Palette, Bell, Megaphone, Cpu } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { updatePassword } from 'firebase/auth';
 import { AnnouncementService } from '../../services/announcement.service';
@@ -152,6 +153,28 @@ const Settings = () => {
                             {loading ? 'Updating Security...' : 'Update Password'}
                         </button>
                     </form>
+                </section>
+
+                {/* Security Configuration */}
+                <section className="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
+                    <div className="flex items-center gap-4 mb-6">
+                        <div className="p-3 bg-indigo-50 rounded-2xl text-indigo-600">
+                            <Cpu size={24} />
+                        </div>
+                        <h2 className="text-xl font-bold text-slate-800">Security Configuration</h2>
+                    </div>
+                    <p className="text-sm text-slate-500 leading-relaxed mb-6">
+                        Toggle every anti-fraud layer: device integrity, device binding,
+                        geo-fence, fraud-engine thresholds,
+                        liveness and face-match sensitivity, and server-side validation.
+                    </p>
+                    <Link
+                        to="/settings/security"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black tracking-widest uppercase text-xs transition-all shadow-xl shadow-indigo-200"
+                    >
+                        <ShieldCheck size={16} />
+                        Manage Security Features
+                    </Link>
                 </section>
 
                 {/* Broadcast Announcements */}

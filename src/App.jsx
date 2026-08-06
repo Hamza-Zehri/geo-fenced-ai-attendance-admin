@@ -8,6 +8,9 @@ import Employees from './pages/Employees/Employees';
 import GeoFence from './pages/GeoFence/GeoFence';
 import Attendance from './pages/Attendance/Attendance';
 import Reports from './pages/Reports/Reports';
+import SecurityAlerts from './pages/Security/SecurityAlerts';
+import SecurityConfig from './pages/Settings/SecurityConfig';
+import DeviceBindings from './pages/DeviceBindings/DeviceBindings';
 import Settings from './pages/Settings/Settings';
 import OfficeTimings from './pages/Settings/OfficeTimings';
 import LoadingScreen from './components/common/LoadingScreen';
@@ -39,6 +42,9 @@ function App() {
             <Route path="geo-fence" element={<GeoFence />} />
             <Route path="attendance" element={<Attendance />} />
             <Route path="reports" element={<Reports />} />
+            <Route path="security" element={<SecurityAlerts />} />
+            <Route path="settings/security" element={<SecurityConfig />} />
+            <Route path="device-bindings" element={<DeviceBindings />} />
             <Route path="settings" element={<Settings />} />
             <Route path="office-timings" element={<OfficeTimings />} />
           </Route>

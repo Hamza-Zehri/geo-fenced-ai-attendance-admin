@@ -7,6 +7,8 @@ import {
     FileBarChart,
     Settings,
     AlarmClock,
+    ShieldAlert,
+    Smartphone,
     LogOut,
     X
 } from 'lucide-react';
@@ -26,6 +28,8 @@ const Sidebar = ({ isOpen, onClose }) => {
         { name: 'Geo-Fence', path: '/geo-fence', icon: <MapPin size={20} /> },
         { name: 'Attendance', path: '/attendance', icon: <Clock size={20} /> },
         { name: 'Reports', path: '/reports', icon: <FileBarChart size={20} /> },
+        { name: 'Security', path: '/security', icon: <ShieldAlert size={20} /> },
+        { name: 'Device Binding', path: '/device-bindings', icon: <Smartphone size={20} /> },
         { name: 'Office Timings', path: '/office-timings', icon: <AlarmClock size={20} /> },
         { name: 'Settings', path: '/settings', icon: <Settings size={20} /> },
     ];
