@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { db } from '../../config/firebase';
-import { MapPin, Save, Crosshair } from 'lucide-react';
+import { MapPin, Save, Crosshair, Satellite, Map } from 'lucide-react';
 
 // Fix Leaflet's default icon issue with bundlers
 delete L.Icon.Default.prototype._getIconUrl;
@@ -30,6 +30,7 @@ const GeoFence = () => {
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [message, setMessage] = useState({ type: '', text: '' });
+    const [mapLayer, setMapLayer] = useState('street'); // 'street' | 'satellite'
 
     const markerRef = useRef(null);
 
@@ -189,7 +190,7 @@ const GeoFence = () => {
 
                 {/* Map Panel */}
                 <div className="lg:col-span-2">
-                    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden h-[350px] sm:h-[500px] z-0">
+                    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden h-[350px] sm:h-[500px] relative z-0">
                         <MapContainer
                             center={position}
                             zoom={16}
@@ -197,8 +198,12 @@ const GeoFence = () => {
                             style={{ height: '100%', width: '100%' }}
                         >
                             <TileLayer
-                                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                                attribution={mapLayer === 'satellite'
+                                    ? 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+                                    : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}
+                                url={mapLayer === 'satellite'
+                                    ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+                                    : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'}
                             />
                             <Marker
                                 draggable={true}
@@ -218,6 +223,13 @@ const GeoFence = () => {
                             />
                             <ClickHandler setPosition={setPosition} />
                         </MapContainer>
+                        <button
+                            onClick={() => setMapLayer(mapLayer === 'street' ? 'satellite' : 'street')}
+                            className="absolute top-3 right-3 z-[1100] flex items-center gap-2 bg-white/90 hover:bg-white text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg shadow border border-slate-200 transition-colors"
+                        >
+                            {mapLayer === 'street' ? <Satellite size={14} className="text-indigo-500" /> : <Map size={14} className="text-indigo-500" />}
+                            <span>{mapLayer === 'street' ? 'Satellite' : 'Street Map'}</span>
+                        </button>
                     </div>
                 </div>
 
