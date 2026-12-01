@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AttendanceTrendChart from '../../components/charts/AttendanceTrendChart';
 import MonthlyAttendanceChart from '../../components/charts/MonthlyAttendanceChart';
-import { Users, UserCheck, UserX, Clock, ShieldAlert, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { Users, UserCheck, UserX, ShieldAlert, AlertTriangle, ShieldCheck } from 'lucide-react';
 import { SecurityService, severityStyles } from '../../services/security.service';
+import { DashboardService } from '../../services/dashboard.service';
 
 const formatTime = (value) => {
     if (!value) return '—';
@@ -16,6 +17,10 @@ const formatTime = (value) => {
 const Dashboard = () => {
     const [openAlerts, setOpenAlerts] = useState([]);
     const [openCount, setOpenCount] = useState(0);
+    const [overview, setOverview] = useState(null);
+    const [overviewLoading, setOverviewLoading] = useState(true);
+    const [overviewError, setOverviewError] = useState('');
+    const [selectedMonth, setSelectedMonth] = useState('');
 
     useEffect(() => {
         SecurityService.getOpenAlertCount().then(setOpenCount);
@@ -27,16 +32,61 @@ const Dashboard = () => {
         return () => unsubscribe();
     }, []);
 
+    useEffect(() => {
+        const unsubscribe = DashboardService.subscribeDashboardData(
+            (data) => {
+                setOverview(data);
+                setOverviewError('');
+                setOverviewLoading(false);
+            },
+            (error) => {
+                console.error('Dashboard overview:', error);
+                setOverviewError('Could not load live dashboard data.');
+                setOverviewLoading(false);
+            },
+        );
+        return () => unsubscribe();
+    }, []);
+
+    const activeMonth = selectedMonth || overview?.monthlyOptions?.[0]?.key || '';
+
     const stats = [
-        { title: "Total Employees", value: "142", icon: <Users size={24} className="text-blue-500" />, bg: "bg-blue-50" },
-        { title: "Present Today", value: "128", icon: <UserCheck size={24} className="text-emerald-500" />, bg: "bg-emerald-50" },
-        { title: "Absent Today", value: "14", icon: <UserX size={24} className="text-rose-500" />, bg: "bg-rose-50" },
-        { title: "Open Security Alerts", value: String(openCount), icon: <ShieldAlert size={24} className="text-amber-500" />, bg: "bg-amber-50" }
+        {
+            title: 'Total Employees',
+            value: overviewLoading ? '—' : String(overview?.totalEmployees ?? 0),
+            icon: <Users size={24} className="text-blue-500" />,
+            bg: 'bg-blue-50',
+        },
+        {
+            title: 'Present Today',
+            value: overviewLoading ? '—' : String(overview?.presentToday ?? 0),
+            icon: <UserCheck size={24} className="text-emerald-500" />,
+            bg: 'bg-emerald-50',
+        },
+        {
+            title: 'Absent Today',
+            value: overviewLoading ? '—' : String(overview?.absentToday ?? 0),
+            icon: <UserX size={24} className="text-rose-500" />,
+            bg: 'bg-rose-50',
+        },
+        {
+            title: 'Open Security Alerts',
+            value: String(openCount),
+            icon: <ShieldAlert size={24} className="text-amber-500" />,
+            bg: 'bg-amber-50',
+        },
     ];
 
     return (
         <div className="pb-8">
             <h1 className="text-2xl font-bold text-slate-800 mb-6">Dashboard Overview</h1>
+
+            {overviewError && (
+                <div className="mb-6 flex items-center gap-2 rounded-2xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                    <AlertTriangle size={16} />
+                    {overviewError} Check your connection and reload the page.
+                </div>
+            )}
 
             {/* Stats Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
@@ -57,8 +107,17 @@ const Dashboard = () => {
 
             {/* Charts Section */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-                <AttendanceTrendChart />
-                <MonthlyAttendanceChart />
+                <AttendanceTrendChart
+                    data={overview?.weeklyTrend ?? []}
+                    loading={overviewLoading}
+                />
+                <MonthlyAttendanceChart
+                    data={overview?.monthlyByMonth?.[activeMonth] ?? []}
+                    months={overview?.monthlyOptions ?? []}
+                    selectedMonth={activeMonth}
+                    onMonthChange={setSelectedMonth}
+                    loading={overviewLoading}
+                />
             </div>
 
             {/* Security Alert Panel */}
