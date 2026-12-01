@@ -247,11 +247,32 @@ const Attendance = () => {
                                     </td>
 
                                     <td className="px-5 py-4">
-                                        <div className="w-10 h-10 rounded-lg bg-slate-100 overflow-hidden border border-slate-200">
-                                            {record.checkInSelfie ? (
-                                                <img src={record.checkInSelfie} alt="Selfie" className="w-full h-full object-cover" />
-                                            ) : (
-                                                <div className="w-full h-full flex items-center justify-center text-slate-300 text-xs">N/A</div>
+                                        <div className="flex items-center gap-1.5">
+                                            <div
+                                                className="w-10 h-10 rounded-lg bg-slate-100 overflow-hidden border border-slate-200"
+                                                title="Check-in selfie"
+                                            >
+                                                {(record.checkInSelfie || record.selfieUrl) ? (
+                                                    <img
+                                                        src={record.checkInSelfie || record.selfieUrl}
+                                                        alt="Check-in selfie"
+                                                        className="w-full h-full object-cover"
+                                                    />
+                                                ) : (
+                                                    <div className="w-full h-full flex items-center justify-center text-slate-300 text-[10px]">N/A</div>
+                                                )}
+                                            </div>
+                                            {record.checkOutSelfie && (
+                                                <div
+                                                    className="w-10 h-10 rounded-lg bg-slate-100 overflow-hidden border border-indigo-200 ring-1 ring-indigo-100"
+                                                    title="Check-out selfie (face verified)"
+                                                >
+                                                    <img
+                                                        src={record.checkOutSelfie}
+                                                        alt="Check-out selfie"
+                                                        className="w-full h-full object-cover"
+                                                    />
+                                                </div>
                                             )}
                                         </div>
                                     </td>
